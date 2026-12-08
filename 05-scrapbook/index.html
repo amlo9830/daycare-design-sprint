@@ -1,0 +1,605 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightwater Montessori School | Clearwater, WA</title>
+<meta name="description" content="Brightwater Montessori School in downtown Clearwater, WA. Toddler, Primary (Preschool), and Kindergarten programs. Call (555) 014-2290 to book a tour.">
+<!--
+  Design concept (anonymized)
+  CONFIRM BEFORE LAUNCH: program names/ages/schedules, hours, services, photos.
+  Form is visual only until wired to the school's email on purchase.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Karla:wght@400;500;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#c7ab83;
+    --kraft-deep:#b2915f;
+    --cork:#a97f52;
+    --cork-deep:#8e6840;
+    --paper:#fdf8ec;
+    --paper-line:#e8dcc2;
+    --ink:#372f26;
+    --ink-soft:#5c5142;
+    --red:#b5544a;
+    --mustard:#c99a37;
+    --sage:#7f9068;
+    --denim:#54708e;
+    --white:#fffdf7;
+    --shadow:0 2px 4px rgba(55,47,38,.18), 0 10px 22px rgba(55,47,38,.22);
+    --shadow-soft:0 1px 3px rgba(55,47,38,.16), 0 6px 14px rgba(55,47,38,.16);
+    --disp:"Zilla Slab",serif;
+    --body:"Karla",sans-serif;
+    --hand:"Caveat",cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--body);color:var(--ink);line-height:1.55;font-size:1rem;
+    background-color:var(--kraft);
+    /* kraft paper fiber texture, CSS only */
+    background-image:
+      repeating-linear-gradient(104deg, rgba(255,255,255,.05) 0 2px, transparent 2px 7px),
+      repeating-linear-gradient(13deg, rgba(90,62,30,.05) 0 1px, transparent 1px 6px),
+      radial-gradient(ellipse 900px 600px at 20% 10%, rgba(255,246,222,.28), transparent 60%),
+      radial-gradient(ellipse 800px 700px at 85% 90%, rgba(120,84,40,.22), transparent 60%);
+  }
+  img{max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px dashed var(--denim);outline-offset:3px;border-radius:2px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);color:var(--paper);
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    padding:.45rem 1rem;min-height:44px;
+    box-shadow:0 2px 8px rgba(0,0,0,.3);
+  }
+  .topbar .brand{font-family:var(--disp);font-weight:700;font-size:1rem;text-decoration:none;letter-spacing:.02em}
+  .topbar nav{display:flex;align-items:center;gap:.25rem}
+  .topbar nav a{
+    text-decoration:none;font-size:.85rem;font-weight:700;
+    padding:.6rem .7rem;border-radius:4px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .topbar nav a:hover{background:rgba(255,255,255,.12)}
+  .topbar .call{background:var(--mustard);color:var(--ink)}
+  .topbar .call:hover{background:#dcb052}
+  @media(max-width:700px){ .topbar nav a.hide-sm{display:none} }
+
+  /* ---------- shared pieces ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  .tape{position:absolute;height:26px;width:96px;opacity:.85;pointer-events:none;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 6px, rgba(255,255,255,0) 6px 12px),
+      rgba(214,186,120,.75);
+    box-shadow:0 1px 2px rgba(55,47,38,.15);
+  }
+  .tape.red{background:repeating-linear-gradient(45deg, rgba(255,255,255,.3) 0 6px, transparent 6px 12px), rgba(181,84,74,.65)}
+  .tape.sage{background:repeating-linear-gradient(45deg, rgba(255,255,255,.3) 0 6px, transparent 6px 12px), rgba(127,144,104,.65)}
+  .tape.denim{background:repeating-linear-gradient(45deg, rgba(255,255,255,.3) 0 6px, transparent 6px 12px), rgba(84,112,142,.6)}
+  .pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e8766b, var(--red) 60%, #7e342c);
+    box-shadow:0 3px 4px rgba(55,47,38,.35);z-index:2}
+  .pin.yellow{background:radial-gradient(circle at 35% 30%, #efc96a, var(--mustard) 60%, #8a6a1f)}
+  .pin.green{background:radial-gradient(circle at 35% 30%, #a9ba90, var(--sage) 60%, #51603e)}
+  .pin.blue{background:radial-gradient(circle at 35% 30%, #8aa6c4, var(--denim) 60%, #35485d)}
+
+  .hand{font-family:var(--hand);font-size:1.35rem;line-height:1.25;color:var(--ink-soft)}
+
+  /* construction-paper section tab: the signature element */
+  .page{position:relative;margin:2.1rem auto;max-width:1080px;padding:0 16px}
+  .page-inner{
+    position:relative;background:var(--paper);border-radius:6px;
+    box-shadow:var(--shadow);
+    padding:1.6rem 1.25rem 1.8rem;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 30px, rgba(90,110,140,.06) 30px 31px);
+  }
+  .ptab{
+    display:inline-block;position:relative;top:10px;z-index:1;
+    font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--white);padding:.5rem 1.2rem .9rem;margin-left:1.2rem;
+    border-radius:8px 8px 0 0;
+    box-shadow:0 -2px 6px rgba(55,47,38,.14);
+    /* construction paper deckle edge */
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 3px, transparent 3px 6px);
+  }
+  .ptab.red{background-color:var(--red)}
+  .ptab.mustard{background-color:var(--mustard);color:var(--ink)}
+  .ptab.sage{background-color:var(--sage)}
+  .ptab.denim{background-color:var(--denim)}
+
+  h2{font-family:var(--disp);font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;margin-bottom:.35rem}
+  .kicker{font-family:var(--hand);font-size:1.45rem;color:var(--red);margin-bottom:.1rem}
+  .page p.lead{max-width:62ch;color:var(--ink-soft);margin-bottom:1rem}
+
+  /* ---------- polaroid ---------- */
+  .polaroid{
+    background:var(--white);padding:10px 10px 8px;box-shadow:var(--shadow);
+    display:inline-block;position:relative;max-width:100%;
+  }
+  .polaroid .photo{
+    width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(ellipse at 30% 25%, rgba(255,241,205,.9), transparent 55%),
+      radial-gradient(ellipse at 75% 80%, rgba(181,84,74,.35), transparent 60%),
+      linear-gradient(160deg, #e9c99a, #c98f66 55%, #9e6b4e);
+  }
+  .polaroid .photo span{
+    font-family:var(--hand);font-size:1.2rem;color:rgba(55,47,38,.75);
+    background:rgba(253,248,236,.7);padding:.2rem .7rem;border-radius:999px;
+  }
+  .polaroid figcaption{font-family:var(--hand);font-size:1.3rem;text-align:center;padding:.35rem .25rem .3rem;color:var(--ink-soft)}
+  .r1{transform:rotate(-1.6deg)} .r2{transform:rotate(1.4deg)} .r3{transform:rotate(-.9deg)} .r4{transform:rotate(1.8deg)}
+
+  /* ---------- hero (cork board) ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background-color:var(--cork);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,230,190,.14) 0 2px, transparent 3px),
+      radial-gradient(circle at 60% 70%, rgba(80,50,20,.22) 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 20%, rgba(255,230,190,.12) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 40% 85%, rgba(80,50,20,.18) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 90% 60%, rgba(60,38,16,.2) 0 2px, transparent 3px),
+      linear-gradient(170deg, #b0854f, var(--cork) 45%, var(--cork-deep));
+    background-size:67px 53px, 71px 59px, 53px 47px, 59px 61px, 83px 73px, 100% 100%;
+    border-bottom:10px solid #6f4e2c;
+    padding:1.6rem 0 2rem;
+  }
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.2rem;align-items:center}
+  .hero-card{
+    position:relative;background:var(--paper);padding:1.6rem 1.5rem 1.5rem;border-radius:4px;
+    box-shadow:var(--shadow);transform:rotate(-.8deg);
+  }
+  .hero-card .tape{top:-13px;left:-28px;transform:rotate(-38deg)}
+  .hero-card .tape.t2{left:auto;right:-28px;transform:rotate(38deg)}
+  .hero-card .where{font-family:var(--hand);font-size:1.5rem;color:var(--red);margin-bottom:.15rem}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.04;margin-bottom:.55rem}
+  .hero-card .value{font-size:clamp(1.02rem,2.2vw,1.15rem);color:var(--ink-soft);max-width:48ch;margin-bottom:1rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    min-height:48px;padding:.65rem 1.3rem;border-radius:6px;border:0;cursor:pointer;
+    font-family:var(--disp);font-weight:700;font-size:1.05rem;text-decoration:none;
+    box-shadow:var(--shadow-soft);transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:var(--shadow)}
+  .btn-red{background:var(--red);color:var(--white)}
+  .btn-paper{background:var(--white);color:var(--ink);border:2px solid var(--ink)}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.9rem;font-size:.9rem;color:var(--ink-soft)}
+  .hero-facts strong{color:var(--ink)}
+  .hero-snaps{position:relative;min-height:330px}
+  .hero-snaps .polaroid{position:absolute;width:min(62%,250px)}
+  .hero-snaps .p1{top:0;left:0;z-index:2}
+  .hero-snaps .p2{top:34%;right:0;z-index:3}
+  .hero-snaps .note{
+    position:absolute;bottom:-4px;left:4%;z-index:4;background:#fbf0c4;padding:.7rem .9rem .6rem;
+    width:min(60%,230px);box-shadow:var(--shadow-soft);transform:rotate(-2deg);
+  }
+  .hero-snaps .note .hand{font-size:1.25rem;color:var(--ink)}
+
+  /* ---------- programs ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.1rem}
+  .notecard{
+    position:relative;background:var(--white);border-radius:4px;box-shadow:var(--shadow-soft);
+    padding:1.5rem 1.1rem 1.1rem;
+    border-top:12px solid var(--red);
+  }
+  .notecard.c2{border-top-color:var(--mustard);transform:rotate(.8deg)}
+  .notecard.c3{border-top-color:var(--sage);transform:rotate(-.7deg)}
+  .notecard.c1{transform:rotate(-1deg)}
+  .notecard h3{font-family:var(--disp);font-size:1.3rem;margin-bottom:.25rem}
+  .notecard .age{font-family:var(--hand);font-size:1.3rem;color:var(--ink-soft);margin-bottom:.4rem}
+  .notecard p{font-size:.95rem;color:var(--ink-soft)}
+  .notecard ul{list-style:none;margin-top:.55rem}
+  .notecard li{font-size:.92rem;padding-left:1.15rem;position:relative;margin-bottom:.25rem}
+  .notecard li::before{content:"";position:absolute;left:0;top:.42em;width:.55em;height:.55em;border-radius:50%;background:var(--kraft-deep)}
+  .confirm-line{margin-top:.9rem;font-size:.85rem;color:var(--ink-soft)}
+  .confirm-line a{font-weight:700;color:var(--red)}
+
+  /* ---------- method spread ---------- */
+  .spread{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:1rem;align-items:start}
+  .spread .polaroid{width:100%}
+  .sticky-note{
+    position:relative;padding:1rem 1rem .9rem;box-shadow:var(--shadow-soft);min-height:100%;
+  }
+  .sticky-note h3{font-family:var(--disp);font-size:1.12rem;margin-bottom:.3rem}
+  .sticky-note p{font-size:.93rem;color:var(--ink-soft)}
+  .sn-red{background:#f3ddda;transform:rotate(1deg)}
+  .sn-mustard{background:#f6e9c8;transform:rotate(-1.2deg)}
+  .sn-sage{background:#e4e9da;transform:rotate(.9deg)}
+  .sn-denim{background:#dde5ee;transform:rotate(-.8deg)}
+  .sp-a{grid-column:span 4}
+  .sp-b{grid-column:span 4}
+  .sp-c{grid-column:span 4}
+  .sp-d{grid-column:span 3}
+  .sp-e{grid-column:span 3}
+  .sp-f{grid-column:span 3}
+  .sp-g{grid-column:span 3}
+
+  /* ---------- visit ---------- */
+  .visit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem;margin-top:1rem;align-items:start}
+  .pinboard{display:grid;gap:1rem}
+  .pinned{
+    position:relative;background:var(--white);box-shadow:var(--shadow-soft);
+    padding:1.3rem 1.1rem 1rem;transform:rotate(-.6deg);
+  }
+  .pinned.alt{transform:rotate(.8deg)}
+  .pinned h3{font-family:var(--disp);font-size:1.15rem;margin-bottom:.3rem}
+  .pinned p{font-size:.95rem;color:var(--ink-soft)}
+  .pinned .big-tel{font-family:var(--disp);font-size:1.5rem;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .pinned .big-tel:hover{color:var(--red)}
+  .map-note{position:relative;background:#fbf0c4;box-shadow:var(--shadow-soft);padding:1.3rem 1.1rem 1.1rem;transform:rotate(1deg)}
+  .map-note .hand{font-size:1.5rem;color:var(--ink)}
+  .map-sketch{
+    margin-top:.7rem;border:2px solid var(--ink-soft);border-radius:4px;height:150px;position:relative;overflow:hidden;
+    background:
+      linear-gradient(90deg, transparent 48%, rgba(92,81,66,.5) 48% 52%, transparent 52%),
+      linear-gradient(0deg, transparent 62%, rgba(92,81,66,.5) 62% 66%, transparent 66%),
+      #f2e8cf;
+  }
+  .map-sketch .you{position:absolute;left:46%;top:52%;font-family:var(--hand);font-size:1.2rem;color:var(--red);font-weight:600}
+  .map-sketch .star{position:absolute;left:49%;top:60%;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(181,84,74,.3)}
+
+  /* ---------- tour form ---------- */
+  .tour-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start;margin-top:1rem}
+  .tour-copy .hand{font-size:1.6rem;color:var(--ink)}
+  .tour-copy p{color:var(--ink-soft);margin:.6rem 0 .9rem;max-width:46ch}
+  .tour-copy .polaroid{margin-top:.4rem;width:min(100%,290px)}
+  form.notepaper{
+    position:relative;background:var(--white);box-shadow:var(--shadow);
+    padding:2rem 1.3rem 1.3rem;transform:rotate(.6deg);
+    background-image:
+      linear-gradient(90deg, transparent 2.1rem, rgba(181,84,74,.35) 2.1rem, rgba(181,84,74,.35) calc(2.1rem + 2px), transparent calc(2.1rem + 2px)),
+      repeating-linear-gradient(0deg, transparent 0 32px, var(--paper-line) 32px 33px);
+  }
+  form.notepaper .tape{top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg)}
+  form h3{font-family:var(--disp);font-size:1.35rem;margin:0 0 .7rem 1.6rem}
+  .field{margin:0 0 .85rem 1.6rem}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+  .field input,.field select{
+    width:100%;min-height:46px;padding:.5rem .7rem;font-family:var(--body);font-size:1rem;color:var(--ink);
+    background:transparent;border:0;border-bottom:2px dashed var(--kraft-deep);border-radius:0;
+  }
+  .field input:focus,.field select:focus{outline:3px dashed var(--denim);outline-offset:2px}
+  form .btn{margin:.4rem 0 .5rem 1.6rem;width:calc(100% - 1.6rem)}
+  .form-fine{margin-left:1.6rem;font-size:.8rem;color:var(--ink-soft)}
+  .form-thanks{display:none;margin:0 0 .8rem 1.6rem;font-family:var(--hand);font-size:1.45rem;color:var(--sage);font-weight:600}
+  .form-thanks.show{display:block}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--ink);color:#e8dfd0;margin-top:2.4rem;
+    padding:2rem 0 5.5rem;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 3px, transparent 3px 7px);
+  }
+  footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  footer h4{font-family:var(--disp);font-size:1.05rem;margin-bottom:.4rem;color:var(--white)}
+  footer p,footer a{font-size:.93rem;color:#d8ccb8}
+  footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+  footer a:hover{color:var(--white)}
+  footer .hand{color:#cdbfa6;font-size:1.3rem;margin-top:.5rem}
+  .foot-note{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:.9rem;font-size:.8rem;color:#b3a78f}
+
+  /* ---------- sticky mobile bar ---------- */
+  .sticky-bar{
+    position:fixed;bottom:0;left:0;right:0;z-index:60;display:none;
+    grid-template-columns:1fr 1fr;gap:2px;background:var(--ink);padding:6px;
+    box-shadow:0 -4px 14px rgba(0,0,0,.35);
+  }
+  .sticky-bar a{
+    display:flex;align-items:center;justify-content:center;min-height:48px;
+    font-family:var(--disp);font-weight:700;font-size:1rem;text-decoration:none;border-radius:5px;
+  }
+  .sticky-bar .s-call{background:var(--mustard);color:var(--ink)}
+  .sticky-bar .s-tour{background:var(--red);color:var(--white)}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-snaps{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-items:start}
+    .hero-snaps .polaroid,.hero-snaps .note{position:static;width:100%}
+    .hero-snaps .note{grid-column:1/-1}
+    .cards{grid-template-columns:1fr 1fr}
+    .spread{grid-template-columns:1fr 1fr}
+    .sp-a,.sp-b,.sp-c,.sp-d,.sp-e,.sp-f,.sp-g{grid-column:auto}
+    .visit-grid,.tour-wrap{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:620px){
+    .page{margin:1.4rem auto}
+    .page-inner{padding:1.2rem .95rem 1.4rem}
+    .cards{grid-template-columns:1fr}
+    .spread{grid-template-columns:1fr}
+    .hero{padding:1.2rem 0 1.6rem}
+    .hero-snaps{grid-template-columns:1fr}
+    .sticky-bar{display:grid}
+    footer .wrap{grid-template-columns:1fr}
+    footer{padding-bottom:6.5rem}
+    .topbar .book-top{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<a class="topbar brand-skip" href="#tour" style="position:absolute;left:-999px;top:0;z-index:100;background:var(--mustard);color:var(--ink);padding:.6rem 1rem;text-decoration:none" onfocus="this.style.left='0'" onblur="this.style.left='-999px'">Skip to tour booking</a>
+
+<header class="topbar">
+  <a class="brand" href="#top">Brightwater Montessori</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="#programs">Programs</a>
+    <a class="hide-sm" href="#method">Our Classrooms</a>
+    <a class="hide-sm" href="#visit">Visit</a>
+    <a class="book-top" href="#tour" style="background:var(--red);color:var(--white)">Book a Tour</a>
+    <a class="call" href="tel:+15550142290">Call (555) 014-2290</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the cork board -->
+  <section class="hero" aria-label="Welcome">
+    <div class="wrap">
+      <div class="hero-card">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="tape t2 sage" aria-hidden="true"></span>
+        <p class="where">from our classroom in downtown Clearwater...</p>
+        <h1>Brightwater Montessori School</h1>
+        <p class="value">A calm, prepared Montessori classroom where toddlers through kindergartners learn by doing, at their own pace, with their own two hands.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="#tour">Book a Tour</a>
+          <a class="btn btn-paper" href="tel:+15550142290">Call (555) 014-2290</a>
+        </div>
+        <div class="hero-facts">
+          <span><strong>420 6th Street S,</strong> Clearwater, WA 98033</span>
+          <span>Licensed for <strong>140 children</strong></span>
+          <span>Director <strong>Dana R. Whitfield, M.Ed.</strong></span>
+        </div>
+      </div>
+      <div class="hero-snaps">
+        <figure class="polaroid r1 p1">
+          <div class="photo" role="img" aria-label="Placeholder for a classroom photo"><span>Your classroom photo here</span></div>
+          <figcaption>morning work cycle</figcaption>
+        </figure>
+        <figure class="polaroid r2 p2">
+          <div class="photo" role="img" aria-label="Placeholder for a classroom photo"><span>Your classroom photo here</span></div>
+          <figcaption>small hands, real work</figcaption>
+        </figure>
+        <div class="note">
+          <span class="pin yellow" aria-hidden="true"></span>
+          <p class="hand">Come see a real Montessori morning. Tours by appointment: call us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <!-- CONFIRM with Brightwater before launch: exact program names, age ranges, and schedules. -->
+  <section class="page" id="programs" aria-label="Programs">
+    <span class="ptab red">Programs</span>
+    <div class="page-inner">
+      <p class="kicker">one school, three stages</p>
+      <h2>Toddler through Kindergarten, under one roof</h2>
+      <p class="lead">Each classroom is set up for its age: child-sized, orderly, and full of real materials children can choose and master. Ages and schedules vary, so call us to find the right fit for your child.</p>
+      <div class="cards">
+        <article class="notecard c1">
+          <span class="pin" aria-hidden="true"></span>
+          <h3>Toddler</h3>
+          <p class="age">our youngest learners</p>
+          <p>A gentle first classroom built around language, movement, and doing things for themselves.</p>
+          <ul>
+            <li>Practical life: pouring, dressing, tidying</li>
+            <li>Language-rich days with songs and stories</li>
+            <li>Room to move, climb, and explore safely</li>
+          </ul>
+        </article>
+        <article class="notecard c2">
+          <span class="pin yellow" aria-hidden="true"></span>
+          <h3>Primary (Preschool)</h3>
+          <p class="age">the heart of Montessori</p>
+          <p>A mixed-age community where children choose their work and build real concentration.</p>
+          <ul>
+            <li>Hands-on Montessori materials</li>
+            <li>Early reading, writing, and math</li>
+            <li>Grace, courtesy, and independence</li>
+          </ul>
+        </article>
+        <article class="notecard c3">
+          <span class="pin green" aria-hidden="true"></span>
+          <h3>Kindergarten</h3>
+          <p class="age">the leadership year</p>
+          <p>The capstone of the Montessori cycle, where the oldest children lead, mentor, and take off academically.</p>
+          <ul>
+            <li>Deeper reading, writing, and math work</li>
+            <li>Mentoring younger classmates</li>
+            <li>Confidence for the move to elementary</li>
+          </ul>
+        </article>
+      </div>
+      <p class="confirm-line">Enrollment and openings change through the year. <a href="tel:+15550142290">Call (555) 014-2290</a> for current availability, ages, and schedules.</p>
+    </div>
+  </section>
+
+  <!-- METHOD: the scrapbook spread -->
+  <section class="page" id="method" aria-label="The Montessori method">
+    <span class="ptab mustard">Our Classrooms</span>
+    <div class="page-inner">
+      <p class="kicker">why it looks so calm in here</p>
+      <h2>The Montessori way, in plain words</h2>
+      <p class="lead">Montessori is a hundred-year-old method with a simple idea at its core: children want to learn, and they learn best by doing real things in a room prepared just for them.</p>
+      <div class="spread">
+        <figure class="polaroid r3 sp-a">
+          <div class="photo" role="img" aria-label="Placeholder for a classroom photo"><span>Your classroom photo here</span></div>
+          <figcaption>choosing their own work</figcaption>
+        </figure>
+        <div class="sticky-note sn-red sp-b">
+          <h3>Children learn by doing</h3>
+          <p>Instead of worksheets, children work with beautiful hands-on materials that make ideas like counting, letters, and geography something you can hold.</p>
+        </div>
+        <div class="sticky-note sn-denim sp-c">
+          <h3>The prepared environment</h3>
+          <p>Every shelf, tool, and chair is child-sized and in its place. When a room makes sense to a child, the child can take care of it, and of themselves.</p>
+        </div>
+        <div class="sticky-note sn-mustard sp-d">
+          <h3>Mixed ages, real community</h3>
+          <p>Older children teach, younger children stretch. Everyone gets to be the little one and, later, the leader.</p>
+        </div>
+        <figure class="polaroid r4 sp-e">
+          <div class="photo" role="img" aria-label="Placeholder for a classroom photo"><span>Your classroom photo here</span></div>
+          <figcaption>concentration in progress</figcaption>
+        </figure>
+        <div class="sticky-note sn-sage sp-f">
+          <h3>Follow the child</h3>
+          <p>Teachers observe closely and give each child the next step when they are ready for it, not when the calendar says so.</p>
+        </div>
+        <figure class="polaroid r1 sp-g">
+          <div class="photo" role="img" aria-label="Placeholder for a classroom photo"><span>Your classroom photo here</span></div>
+          <figcaption>practical life shelf</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="page" id="visit" aria-label="Visiting information">
+    <span class="ptab sage">Visit Us</span>
+    <div class="page-inner">
+      <p class="kicker">come say hello</p>
+      <h2>Find us in downtown Clearwater</h2>
+      <div class="visit-grid">
+        <div class="pinboard">
+          <div class="pinned">
+            <span class="pin blue" aria-hidden="true"></span>
+            <h3>Address</h3>
+            <p>420 6th Street S<br>Clearwater, WA 98033</p>
+            <p><a href="https://maps.google.com/?q=420+6th+Street+S,+Clearwater,+WA+98033" target="_blank" rel="noopener" style="font-weight:700;min-height:44px;display:inline-flex;align-items:center">Open in Google Maps</a></p>
+          </div>
+          <div class="pinned alt">
+            <span class="pin" aria-hidden="true"></span>
+            <h3>Phone and hours</h3>
+            <p><a class="big-tel" href="tel:+15550142290">(555) 014-2290</a></p>
+            <p>Call for hours and availability. Tours are scheduled by appointment with our director, Dana R. Whitfield, M.Ed.</p>
+          </div>
+          <div class="pinned">
+            <span class="pin green" aria-hidden="true"></span>
+            <h3>Good to know</h3>
+            <p>Brightwater Montessori School is licensed for 140 children, with programs from toddler through kindergarten.</p>
+          </div>
+        </div>
+        <div class="map-note">
+          <p class="hand">a short walk from the lake, right in downtown Clearwater</p>
+          <div class="map-sketch" role="img" aria-label="Simple sketch map marking the school near the corner of 6th Street S in Clearwater">
+            <span class="star" aria-hidden="true"></span>
+            <span class="you">we're here!</span>
+          </div>
+          <p style="margin-top:.6rem;font-size:.85rem;color:var(--ink-soft)">Sketch for fun, the real map link is on the address card.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR FORM -->
+  <section class="page" id="tour" aria-label="Book a tour">
+    <span class="ptab denim">Book a Tour</span>
+    <div class="page-inner">
+      <div class="tour-wrap">
+        <div class="tour-copy">
+          <p class="hand">The best way to understand Montessori is to stand in the classroom for ten minutes.</p>
+          <p>Leave us a note and we will call you back to set a time. Prefer to talk to a person right now? So do we.</p>
+          <p><a class="btn btn-paper" href="tel:+15550142290">Call (555) 014-2290</a></p>
+          <figure class="polaroid r2">
+            <div class="photo" role="img" aria-label="Placeholder for a classroom photo"><span>Your classroom photo here</span></div>
+            <figcaption>see it for yourself</figcaption>
+          </figure>
+        </div>
+        <form class="notepaper" id="tourForm" novalidate>
+          <span class="tape denim" aria-hidden="true"></span>
+          <h3>Leave us a note</h3>
+          <p class="form-thanks" id="formThanks" role="status">Got it! We will call you back to set up your visit.</p>
+          <div class="field">
+            <label for="parentName">Parent or guardian name</label>
+            <input id="parentName" name="parentName" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="childAge">Child's age</label>
+            <input id="childAge" name="childAge" type="text" inputmode="numeric" placeholder="e.g. 2, or 4 and a half" required>
+          </div>
+          <div class="field">
+            <label for="prefDay">Preferred day to visit</label>
+            <select id="prefDay" name="prefDay" required>
+              <option value="">Pick a day...</option>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Whatever works</option>
+            </select>
+          </div>
+          <button class="btn btn-red" type="submit">Request a Tour</button>
+          <p class="form-fine">Preview draft: this form is for demonstration and is not connected yet. Please call (555) 014-2290 to book today.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Brightwater Montessori School</h4>
+      <p>420 6th Street S<br>Clearwater, WA 98033</p>
+      <p class="hand">thank you for visiting our little book</p>
+    </div>
+    <div>
+      <h4>Talk to us</h4>
+      <p><a href="tel:+15550142290">(555) 014-2290</a></p>
+      <p><a href="mailto:dana@brightwatermontessori.example.com">dana@brightwatermontessori.example.com</a></p>
+      <p>Call for hours and availability.</p>
+    </div>
+    <div>
+      <h4>Our school</h4>
+      <p>Director: Dana R. Whitfield, M.Ed.</p>
+      <p>Montessori programs from toddler through kindergarten.</p>
+      <p>Licensed capacity: 140 children.</p>
+    </div>
+    <p class="foot-note">Design concept. Program details, hours, and photos to be confirmed with the school before launch.</p>
+  </div>
+</footer>
+
+<nav class="sticky-bar" aria-label="Quick actions">
+  <a class="s-call" href="tel:+15550142290">Call Now</a>
+  <a class="s-tour" href="#tour">Book a Tour</a>
+</nav>
+
+<script>
+  (function(){
+    var form = document.getElementById('tourForm');
+    var thanks = document.getElementById('formThanks');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok = true;
+      ['parentName','childAge','prefDay'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(!el.value.trim()){ ok = false; el.focus(); }
+      });
+      if(!ok) return;
+      thanks.classList.add('show');
+      form.querySelector('button[type=submit]').disabled = true;
+      thanks.scrollIntoView({block:'nearest'});
+    });
+  })();
+</script>
+
+</body>
+</html>
